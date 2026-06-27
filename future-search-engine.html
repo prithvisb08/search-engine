@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Future Search Engine</title>
+  <meta name="description" content="A futuristic, privacy-first AI search engine powered by Gemini grounding." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Syne:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root, [data-theme="light"] {
+      --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+      --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+      --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-5: 1.25rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-10: 2.5rem;
+      --space-12: 3rem;
+      --space-16: 4rem;
+      --space-20: 5rem;
+      --space-24: 6rem;
+      --color-bg: #f7f6f2;
+      --color-surface: #fcfbf8;
+      --color-surface-2: #f4f2ee;
+      --color-surface-offset: #ece8e2;
+      --color-border: #d6d2cb;
+      --color-divider: #dfdbd4;
+      --color-text: #201e18;
+      --color-text-muted: #67655f;
+      --color-text-faint: #97948d;
+      --color-text-inverse: #fbfaf7;
+      --color-primary: #0d7c86;
+      --color-primary-hover: #0a626a;
+      --color-primary-active: #08484d;
+      --color-primary-highlight: #d5e7e8;
+      --color-success: #427624;
+      --color-error: #9f3769;
+      --shadow-sm: 0 1px 2px oklch(0.2 0.01 80 / 0.05);
+      --shadow-md: 0 6px 24px oklch(0.2 0.01 80 / 0.08);
+      --shadow-lg: 0 18px 60px oklch(0.2 0.01 80 / 0.12);
+      --radius-sm: 0.5rem;
+      --radius-md: 0.875rem;
+      --radius-lg: 1.25rem;
+      --radius-xl: 1.75rem;
+      --radius-full: 9999px;
+      --transition-interactive: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+      --content-default: 1120px;
+      --font-display: 'Syne', 'Arial', sans-serif;
+      --font-body: 'Instrument Sans', 'Arial', sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --color-bg: #0d1012;
+      --color-surface: #12171a;
+      --color-surface-2: #171d20;
+      --color-surface-offset: #1d2529;
+      --color-border: #293238;
+      --color-divider: #222b31;
+      --color-text: #eef3f3;
+      --color-text-muted: #a0adb1;
+      --color-text-faint: #6d7a7e;
+      --color-text-inverse: #0c1113;
+      --color-primary: #66d1db;
+      --color-primary-hover: #8de1e8;
+      --color-primary-active: #45b2bc;
+      --color-primary-highlight: #17363a;
+      --color-success: #8fdd77;
+      --color-error: #f07fb2;
+      --shadow-sm: 0 1px 2px oklch(0 0 0 / 0.25);
+      --shadow-md: 0 8px 30px oklch(0 0 0 / 0.32);
+      --shadow-lg: 0 24px 80px oklch(0 0 0 / 0.45);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --color-bg: #0d1012;
+        --color-surface: #12171a;
+        --color-surface-2: #171d20;
+        --color-surface-offset: #1d2529;
+        --color-border: #293238;
+        --color-divider: #222b31;
+        --color-text: #eef3f3;
+        --color-text-muted: #a0adb1;
+        --color-text-faint: #6d7a7e;
+        --color-text-inverse: #0c1113;
+        --color-primary: #66d1db;
+        --color-primary-hover: #8de1e8;
+        --color-primary-active: #45b2bc;
+        --color-primary-highlight: #17363a;
+        --color-success: #8fdd77;
+        --color-error: #f07fb2;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      -moz-text-size-adjust: none;
+      -webkit-text-size-adjust: none;
+      text-size-adjust: none;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      scroll-behavior: smooth;
+    }
+    body {
+      min-height: 100dvh;
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      line-height: 1.6;
+      color: var(--color-text);
+      background:
+        radial-gradient(circle at 15% 20%, color-mix(in oklab, var(--color-primary) 16%, transparent), transparent 28%),
+        radial-gradient(circle at 85% 15%, color-mix(in oklab, var(--color-primary) 10%, transparent), transparent 24%),
+        linear-gradient(180deg, color-mix(in oklab, var(--color-surface-2) 82%, var(--color-bg)) 0%, var(--color-bg) 100%);
+      overflow-x: hidden;
+    }
+    img, picture, svg { display: block; max-width: 100%; }
+    button, input, textarea, select { font: inherit; color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    button {
+      border: none;
+      background: none;
+      cursor: pointer;
+      transition: transform var(--transition-interactive), background var(--transition-interactive), color var(--transition-interactive), border-color var(--transition-interactive), box-shadow var(--transition-interactive);
+    }
+    input, textarea {
+      transition: background var(--transition-interactive), border-color var(--transition-interactive), box-shadow var(--transition-interactive);
+    }
+    :focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 3px;
+      border-radius: var(--radius-sm);
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .app-shell {
+      width: min(100% - 2rem, var(--content-default));
+      margin-inline: auto;
+      padding: var(--space-4);
+      display: grid;
+      gap: var(--space-8);
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -3rem;
+      left: var(--space-4);
+      background: var(--color-primary);
+      color: var(--color-text-inverse);
+      padding: var(--space-2) var(--space-4);
+      border-radius: var(--radius-full);
+      z-index: 100;
+    }
+    .skip-link:focus { top: var(--space-4); }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      padding-block: var(--space-4);
+      backdrop-filter: blur(20px);
+      background: color-mix(in oklab, var(--color-bg) 70%, transparent);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-3);
+      min-height: 44px;
+    }
+
+    .logo {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 0.9rem;
+      display: grid;
+      place-items: center;
+      color: var(--color-primary);
+      background: linear-gradient(135deg, color-mix(in oklab, var(--color-primary) 16%, transparent), color-mix(in oklab, var(--color-primary) 6%, transparent));
+      border: 1px solid color-mix(in oklab, var(--color-primary) 30%, var(--color-border));
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+    }
+
+    .brand-wordmark {
+      display: flex;
+      flex-direction: column;
+      gap: 0.05rem;
+    }
+    .brand-wordmark strong {
+      font-family: var(--font-display);
+      font-size: var(--text-lg);
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+    .brand-wordmark span {
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .icon-btn {
+      min-width: 44px;
+      min-height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: var(--radius-full);
+      background: color-mix(in oklab, var(--color-surface) 92%, transparent);
+      border: 1px solid color-mix(in oklab, var(--color-text) 12%, transparent);
+      color: var(--color-text-muted);
+    }
+    .icon-btn:hover { color: var(--color-text); transform: translateY(-1px); }
+
+    .hero {
+      padding-top: clamp(var(--space-6), 8vw, var(--space-20));
+      display: grid;
+      gap: var(--space-8);
+      min-height: calc(100dvh - 8rem);
+      align-content: center;
+    }
+
+    .hero-copy {
+      display: grid;
+      gap: var(--space-4);
+      max-width: 58rem;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      gap: var(--space-2);
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--radius-full);
+      background: color-mix(in oklab, var(--color-primary) 12%, var(--color-surface));
+      border: 1px solid color-mix(in oklab, var(--color-primary) 35%, var(--color-border));
+      color: var(--color-primary);
+      font-size: var(--text-xs);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 7vw, 6.2rem);
+      line-height: 0.94;
+      letter-spacing: -0.06em;
+      max-width: 11ch;
+    }
+
+    .hero-copy p {
+      max-width: 65ch;
+      color: var(--color-text-muted);
+      font-size: var(--text-lg);
+    }
+
+    .search-panel {
+      position: relative;
+      display: grid;
+      gap: var(--space-4);
+      padding: clamp(var(--space-4), 3vw, var(--space-8));
+      border-radius: var(--radius-xl);
+      background: color-mix(in oklab, var(--color-surface) 90%, transparent);
+      border: 1px solid color-mix(in oklab, var(--color-text) 10%, transparent);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .search-panel::before {
+      content: "";
+      position: absolute;
+      inset: auto -20% -35% auto;
+      width: 16rem;
+      aspect-ratio: 1;
+      background: radial-gradient(circle, color-mix(in oklab, var(--color-primary) 22%, transparent) 0%, transparent 70%);
+      filter: blur(12px);
+      z-index: -1;
+    }
+
+    .search-form {
+      display: grid;
+      gap: var(--space-4);
+    }
+
+    .search-box {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: var(--space-3);
+      padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4);
+      border-radius: calc(var(--radius-xl) - var(--space-3));
+      border: 1px solid color-mix(in oklab, var(--color-text) 10%, transparent);
+      background: color-mix(in oklab, var(--color-surface-2) 92%, transparent);
+      box-shadow: inset 0 1px 0 color-mix(in oklab, white 6%, transparent);
+    }
+
+    .search-icon {
+      width: 1.1rem;
+      height: 1.1rem;
+      color: var(--color-text-faint);
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      border: none;
+      background: transparent;
+      color: var(--color-text);
+      font-size: var(--text-base);
+    }
+    .search-input::placeholder { color: var(--color-text-faint); }
+    .search-input:focus { outline: none; }
+
+    .search-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .cta {
+      min-height: 48px;
+      padding: 0.8rem 1.2rem;
+      border-radius: var(--radius-full);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      white-space: nowrap;
+    }
+
+    .cta-primary {
+      color: var(--color-text-inverse);
+      background: var(--color-primary);
+      box-shadow: 0 10px 24px color-mix(in oklab, var(--color-primary) 25%, transparent);
+    }
+    .cta-primary:hover { background: var(--color-primary-hover); transform: translateY(-1px); }
+    .cta-secondary {
+      background: color-mix(in oklab, var(--color-surface-offset) 88%, transparent);
+      border: 1px solid color-mix(in oklab, var(--color-text) 10%, transparent);
+      color: var(--color-text);
+    }
+    .cta-secondary:hover { background: color-mix(in oklab, var(--color-surface-offset) 98%, transparent); }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .chip {
+      min-height: 40px;
+      padding: 0.55rem 0.9rem;
+      border-radius: var(--radius-full);
+      border: 1px solid color-mix(in oklab, var(--color-text) 9%, transparent);
+      background: color-mix(in oklab, var(--color-surface-2) 90%, transparent);
+      color: var(--color-text-muted);
+      font-size: var(--text-xs);
+    }
+    .chip:hover {
+      color: var(--color-text);
+      border-color: color-mix(in oklab, var(--color-primary) 34%, var(--color-border));
+      transform: translateY(-1px);
+    }
+
+    .panel-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: var(--space-4);
+    }
+
+    .panel-card {
+      padding: var(--space-5);
+      border-radius: var(--radius-lg);
+      background: color-mix(in oklab, var(--color-surface-2) 96%, transparent);
+      border: 1px solid color-mix(in oklab, var(--color-text) 8%, transparent);
+      display: grid;
+      gap: var(--space-2);
+      min-height: 100%;
+    }
+
+    .panel-card h2 {
+      font-size: var(--text-base);
+      line-height: 1.2;
+    }
+
+    .panel-card p, .panel-card li {
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+      max-width: 60ch;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: grid;
+      gap: var(--space-2);
+      margin-top: var(--space-2);
+    }
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-2);
+    }
+    .feature-list li::before {
+      content: "";
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: var(--radius-full);
+      margin-top: 0.45rem;
+      background: var(--color-primary);
+      flex-shrink: 0;
+      box-shadow: 0 0 0 6px color-mix(in oklab, var(--color-primary) 16%, transparent);
+    }
+
+    .results {
+      display: none;
+      gap: var(--space-5);
+      padding-bottom: var(--space-20);
+    }
+    .results.visible { display: grid; }
+
+    .results-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+      padding: var(--space-3) 0;
+      border-bottom: 1px solid color-mix(in oklab, var(--color-text) 8%, transparent);
+    }
+
+    .meta-line {
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+    }
+
+    .result-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(290px, 0.75fr);
+      gap: var(--space-5);
+      align-items: start;
+    }
+
+    .stack {
+      display: grid;
+      gap: var(--space-4);
+    }
+
+    .answer-card, .source-card, .side-card, .status-card {
+      padding: var(--space-5);
+      border-radius: var(--radius-lg);
+      background: color-mix(in oklab, var(--color-surface) 96%, transparent);
+      border: 1px solid color-mix(in oklab, var(--color-text) 9%, transparent);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .answer-card h2, .side-card h3, .status-card h3 {
+      font-size: var(--text-lg);
+      line-height: 1.15;
+      margin-bottom: var(--space-3);
+    }
+
+    .answer-card p, .side-card p, .status-card p, .source-card p, .source-card li {
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+    }
+
+    .answer-body {
+      display: grid;
+      gap: var(--space-3);
+      white-space: pre-wrap;
+    }
+
+    .source-list {
+      display: grid;
+      gap: var(--space-3);
+      list-style: none;
+    }
+
+    .source-link {
+      display: grid;
+      gap: 0.2rem;
+      padding: var(--space-4);
+      border-radius: var(--radius-md);
+      background: color-mix(in oklab, var(--color-surface-2) 96%, transparent);
+      border: 1px solid color-mix(in oklab, var(--color-text) 8%, transparent);
+    }
+
+    .source-link:hover {
+      transform: translateY(-1px);
+      border-color: color-mix(in oklab, var(--color-primary) 35%, var(--color-border));
+      box-shadow: var(--shadow-md);
+    }
+
+    .source-title {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--color-text);
+    }
+
+    .source-url {
+      font-size: var(--text-xs);
+      color: var(--color-primary);
+      overflow-wrap: anywhere;
+    }
+
+    .insight-grid {
+      display: grid;
+      gap: var(--space-3);
+    }
+
+    .insight-item {
+      padding: var(--space-4);
+      border-radius: var(--radius-md);
+      background: color-mix(in oklab, var(--color-surface-2) 92%, transparent);
+      border: 1px solid color-mix(in oklab, var(--color-text) 8%, transparent);
+    }
+
+    .insight-item strong {
+      display: block;
+      font-size: var(--text-sm);
+      margin-bottom: 0.25rem;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-3);
+    }
+
+    .stat {
+      padding: var(--space-4);
+      border-radius: var(--radius-md);
+      background: color-mix(in oklab, var(--color-surface-2) 96%, transparent);
+      border: 1px solid color-mix(in oklab, var(--color-text) 8%, transparent);
+      display: grid;
+      gap: 0.25rem;
+    }
+
+    .stat-label {
+      font-size: var(--text-xs);
+      color: var(--color-text-faint);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .stat-value {
+      font-size: var(--text-lg);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    .skeleton {
+      background: linear-gradient(90deg, color-mix(in oklab, var(--color-surface-offset) 88%, transparent) 25%, color-mix(in oklab, var(--color-surface-2) 100%, transparent) 50%, color-mix(in oklab, var(--color-surface-offset) 88%, transparent) 75%);
+      background-size: 220% 100%;
+      animation: shimmer 1.4s ease-in-out infinite;
+      border-radius: var(--radius-sm);
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .loading-block {
+      display: grid;
+      gap: var(--space-3);
+    }
+
+    .loading-line { height: 0.9rem; }
+    .loading-line.large { height: 1.4rem; width: 60%; }
+    .loading-line.short { width: 45%; }
+
+    .footer-note {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+      padding: var(--space-4) 0 var(--space-10);
+      border-top: 1px solid color-mix(in oklab, var(--color-text) 8%, transparent);
+      color: var(--color-text-faint);
+      font-size: var(--text-xs);
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 980px) {
+      .panel-grid,
+      .result-layout,
+      .stats-row {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        min-height: auto;
+        padding-top: var(--space-8);
+      }
+      h1 { max-width: 9ch; }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell { width: min(100% - 1rem, var(--content-default)); padding: var(--space-2); }
+      .topbar { padding-block: var(--space-3); }
+      .search-box { grid-template-columns: 1fr; align-items: stretch; }
+      .search-box > .search-icon { display: none; }
+      .search-actions { flex-direction: column; align-items: stretch; }
+      .cta { width: 100%; }
+      .chips { gap: 0.4rem; }
+      .chip { flex: 1 1 calc(50% - 0.4rem); justify-content: center; text-align: center; }
+      .brand-wordmark span { display: none; }
+      .results-topbar { align-items: flex-start; }
+      .footer-note { padding-bottom: var(--space-8); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <a href="#top" class="brand" aria-label="Future Search home">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 20C8 13.373 13.373 8 20 8h11"></path>
+            <path d="M32 20c0 6.627-5.373 12-12 12H9"></path>
+            <path d="M26 8h5v5"></path>
+            <path d="M14 32H9v-5"></path>
+          </svg>
+        </div>
+        <div class="brand-wordmark">
+          <strong>Nexus</strong>
+          <span>Search Beyond Search</span>
+        </div>
+      </a>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Switch theme" title="Theme toggle">
+          <svg id="themeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="hero" id="top">
+        <div class="hero-copy">
+          <div class="eyebrow">Privacy-first • grounded • zero ad clutter</div>
+          <h1>Build the search engine people wanted all along.</h1>
+          <p>
+            This interface keeps what works in modern search—speed, clarity, grounded answers—and removes what feels broken: noise, weak transparency, visual clutter, and shallow result browsing.
+          </p>
+        </div>
+
+        <section class="search-panel" aria-labelledby="search-heading">
+          <div class="sr-only" id="search-heading">AI search form</div>
+          <form class="search-form" id="searchForm">
+            <label class="sr-only" for="queryInput">Search query</label>
+            <div class="search-box">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m20 20-3.5-3.5"></path>
+              </svg>
+              <input
+                id="queryInput"
+                class="search-input"
+                type="text"
+                placeholder="Ask anything... research, compare, explain, summarize"
+                autocomplete="off"
+                spellcheck="false"
+                required
+              />
+              <button class="icon-btn" type="button" id="clearBtn" aria-label="Clear query" title="Clear query">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M18 6 6 18"></path>
+                  <path d="m6 6 12 12"></path>
+                </svg>
+              </button>
+            </div>
+
+            <div class="search-actions">
+              <button class="cta cta-primary" type="submit" id="searchBtn">Search with grounded AI</button>
+              <button class="cta cta-secondary" type="button" id="luckyBtn">Explore a smart prompt</button>
+            </div>
+          </form>
+
+          <div class="chips" aria-label="Suggested prompts">
+            <button class="chip" type="button" data-suggestion="Compare the best laptops for coding students under a practical budget">Coding laptop compare</button>
+            <button class="chip" type="button" data-suggestion="Summarize the latest breakthroughs in perovskite solar cells">Solar cell research</button>
+            <button class="chip" type="button" data-suggestion="Explain Fourier transform intuitively with one example">Fourier transform</button>
+            <button class="chip" type="button" data-suggestion="Plan a 30-day embedded systems learning roadmap">Embedded roadmap</button>
+          </div>
+
+          <div class="panel-grid" aria-label="Product strengths">
+            <article class="panel-card">
+              <h2>What this improves over classic search</h2>
+              <ul class="feature-list">
+                <li>No ads disguised as answers.</li>
+                <li>Grounded response plus visible sources in one flow.</li>
+                <li>Research-first layout instead of SEO-first clutter.</li>
+                <li>Interface designed for deep questions, not just keywords.</li>
+              </ul>
+            </article>
+            <article class="panel-card">
+              <h2>Future-grade capabilities</h2>
+              <ul class="feature-list">
+                <li>AI synthesis with live web grounding.</li>
+                <li>Transparent source extraction and query introspection.</li>
+                <li>Ready structure for voice, memory, personalization, and agentic workflows.</li>
+                <li>Fast single-page UX that feels like a product, not a script.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <section class="results" id="resultsSection" aria-live="polite">
+        <div class="results-topbar">
+          <div class="meta-line" id="resultsMeta">Ready.</div>
+          <button class="cta cta-secondary hidden" id="newSearchBtn" type="button">Start a new search</button>
+        </div>
+
+        <div class="result-layout">
+          <div class="stack">
+            <article class="answer-card" id="answerCard">
+              <h2>Direct answer</h2>
+              <div id="answerBody" class="answer-body">
+                <div class="loading-block hidden" id="answerSkeleton">
+                  <div class="skeleton loading-line large"></div>
+                  <div class="skeleton loading-line"></div>
+                  <div class="skeleton loading-line"></div>
+                  <div class="skeleton loading-line short"></div>
+                </div>
+                <p id="answerText">Your grounded answer will appear here.</p>
+              </div>
+            </article>
+
+            <article class="source-card" id="sourcesCard">
+              <h2>Source trail</h2>
+              <p id="sourceIntro">Sources used to build the answer will appear here.</p>
+              <ul class="source-list" id="sourceList"></ul>
+            </article>
+          </div>
+
+          <aside class="stack">
+            <section class="side-card">
+              <h3>Search intelligence</h3>
+              <div class="stats-row">
+                <div class="stat">
+                  <span class="stat-label">Queries</span>
+                  <span class="stat-value" id="queryCount">0</span>
+                </div>
+                <div class="stat">
+                  <span class="stat-label">Sources</span>
+                  <span class="stat-value" id="sourceCount">0</span>
+                </div>
+                <div class="stat">
+                  <span class="stat-label">Mode</span>
+                  <span class="stat-value" id="modeValue">AI</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="side-card">
+              <h3>Observed search queries</h3>
+              <div class="insight-grid" id="queryInsights">
+                <div class="insight-item">
+                  <strong>Waiting for a search</strong>
+                  <p>This panel will reveal how the grounding layer interpreted your prompt.</p>
+                </div>
+              </div>
+            </section>
+
+            <section class="status-card">
+              <h3>Product direction</h3>
+              <div class="insight-grid">
+                <div class="insight-item">
+                  <strong>Better than search links</strong>
+                  <p>Answers and sources stay connected, so users can verify without opening ten tabs first.</p>
+                </div>
+                <div class="insight-item">
+                  <strong>Better than black-box AI</strong>
+                  <p>The app exposes source links and visible query traces instead of pretending the answer appeared magically.</p>
+                </div>
+                <div class="insight-item">
+                  <strong>Future upgrades</strong>
+                  <p>Next layers can add voice input, search memory, multimodal inputs, saved research boards, and comparison workspaces.</p>
+                </div>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer-note">
+      <span>Frontend is privacy-first by design, with no ads, no clutter, and no forced tracking UX.</span>
+      <span>To run it, insert your Gemini API key in the script section before deployment.</span>
+    </footer>
+  </div>
+
+  <script type="module">
+    import { GoogleGenAI } from 'https://esm.sh/@google/genai';
+
+    const state = {
+      theme: window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
+      busy: false,
+      apiKey: 'AQ.Ab8RN6IxMTJ9DE2X85gwY5wp_PQl80CuYOL-_L5z564gRxXczA'
+    };
+
+    const el = {
+      root: document.documentElement,
+      themeToggle: document.getElementById('themeToggle'),
+      themeIcon: document.getElementById('themeIcon'),
+      form: document.getElementById('searchForm'),
+      queryInput: document.getElementById('queryInput'),
+      clearBtn: document.getElementById('clearBtn'),
+      luckyBtn: document.getElementById('luckyBtn'),
+      searchBtn: document.getElementById('searchBtn'),
+      resultsSection: document.getElementById('resultsSection'),
+      answerText: document.getElementById('answerText'),
+      answerSkeleton: document.getElementById('answerSkeleton'),
+      resultsMeta: document.getElementById('resultsMeta'),
+      sourceIntro: document.getElementById('sourceIntro'),
+      sourceList: document.getElementById('sourceList'),
+      queryInsights: document.getElementById('queryInsights'),
+      queryCount: document.getElementById('queryCount'),
+      sourceCount: document.getElementById('sourceCount'),
+      modeValue: document.getElementById('modeValue'),
+      newSearchBtn: document.getElementById('newSearchBtn')
+    };
+
+    const smartPrompts = [
+      'Compare EV batteries, hydrogen fuel cells, and hybrid systems for the future of transport.',
+      'Explain control systems stability in a simple but rigorous way with one practical engineering example.',
+      'Find the best beginner roadmap for embedded systems with milestones, projects, and common mistakes.',
+      'Research how privacy-first search engines differ from ad-driven search platforms.'
+    ];
+
+    function setTheme(theme) {
+      state.theme = theme;
+      el.root.setAttribute('data-theme', theme);
+      el.themeToggle.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+      el.themeIcon.innerHTML = theme === 'dark'
+        ? '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>'
+        : '<circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>';
+    }
+
+    function setBusy(busy) {
+      state.busy = busy;
+      el.searchBtn.disabled = busy;
+      el.searchBtn.textContent = busy ? 'Searching the live web…' : 'Search with grounded AI';
+      el.answerSkeleton.classList.toggle('hidden', !busy);
+      el.answerText.classList.toggle('hidden', busy);
+      if (busy) {
+        el.resultsSection.classList.add('visible');
+        el.newSearchBtn.classList.remove('hidden');
+      }
+    }
+
+    function escapeHtml(text = '') {
+      const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+      return text.replace(/[&<>"']/g, m => map[m]);
+    }
+
+    function renderSources(chunks = []) {
+      el.sourceList.innerHTML = '';
+      const seen = new Set();
+      const unique = [];
+
+      chunks.forEach(chunk => {
+        const web = chunk?.web;
+        if (!web?.uri || seen.has(web.uri)) return;
+        seen.add(web.uri);
+        unique.push(web);
+      });
+
+      el.sourceCount.textContent = unique.length;
+      if (!unique.length) {
+        el.sourceIntro.textContent = 'No source links were exposed by the model for this answer.';
+        return;
+      }
+
+      el.sourceIntro.textContent = 'Open any source to verify, read deeper, or compare viewpoints.';
+      unique.forEach(source => {
+        const li = document.createElement('li');
+        li.innerHTML = `
+          <a class="source-link" href="${source.uri}" target="_blank" rel="noopener noreferrer">
+            <span class="source-title">${escapeHtml(source.title || 'Untitled source')}</span>
+            <span class="source-url">${escapeHtml(source.uri)}</span>
+          </a>
+        `;
+        el.sourceList.appendChild(li);
+      });
+    }
+
+    function renderQueries(queries = []) {
+      el.queryInsights.innerHTML = '';
+      el.queryCount.textContent = queries.length;
+      if (!queries.length) {
+        el.queryInsights.innerHTML = `
+          <div class="insight-item">
+            <strong>No visible query expansion</strong>
+            <p>The model answered without exposing a web query trail.</p>
+          </div>
+        `;
+        return;
+      }
+
+      queries.forEach((q, index) => {
+        const block = document.createElement('div');
+        block.className = 'insight-item';
+        block.innerHTML = `
+          <strong>Search path ${index + 1}</strong>
+          <p>${escapeHtml(q)}</p>
+        `;
+        el.queryInsights.appendChild(block);
+      });
+    }
+
+    function extractGrounding(response) {
+      const candidate = response?.candidates?.[0];
+      const metadata = candidate?.groundingMetadata || null;
+      return {
+        queries: metadata?.webSearchQueries || [],
+        chunks: metadata?.groundingChunks || []
+      };
+    }
+
+    async function runSearch(query) {
+      if (!query.trim() || state.busy) return;
+
+      if (!state.apiKey || state.apiKey.includes('PASTE_YOUR_GEMINI_API_KEY_HERE')) {
+        el.resultsSection.classList.add('visible');
+        el.answerText.textContent = 'Add your Gemini API key inside the script before running this app. After that, grounded search will work directly from the browser.';
+        el.resultsMeta.textContent = 'Configuration required.';
+        el.sourceIntro.textContent = 'Set the API key to enable live sources.';
+        el.sourceList.innerHTML = '';
+        renderQueries([]);
+        el.queryCount.textContent = '0';
+        el.sourceCount.textContent = '0';
+        el.modeValue.textContent = 'Setup';
+        el.newSearchBtn.classList.remove('hidden');
+        return;
+      }
+
+      setBusy(true);
+      el.resultsMeta.textContent = 'Thinking, grounding, and collecting sources…';
+      el.modeValue.textContent = 'Grounded';
+
+      try {
+        const ai = new GoogleGenAI({ apiKey: state.apiKey });
+        const response = await ai.models.generateContent({
+          model: 'gemini-2.5-flash',
+          contents: query,
+          config: {
+            temperature: 0.7,
+            tools: [{ googleSearch: {} }],
+            systemInstruction: 'You are a premium AI search engine. Provide a clear direct answer first, then concise supporting detail. Prefer clarity, practical usefulness, and source-grounded synthesis over filler.'
+          }
+        });
+
+        const text = response?.text || 'No answer text returned.';
+        const grounding = extractGrounding(response);
+
+        el.answerText.textContent = text;
+        el.resultsMeta.textContent = `Showing a grounded answer for: “${query}”`;
+        renderQueries(grounding.queries);
+        renderSources(grounding.chunks);
+        el.resultsSection.classList.add('visible');
+        el.resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } catch (error) {
+        el.answerText.textContent = `Search failed: ${error?.message || 'Unknown error'}. Check your API key, browser support, or Gemini SDK access.`;
+        el.resultsMeta.textContent = 'Search failed.';
+        el.sourceIntro.textContent = 'No source list could be rendered for this attempt.';
+        el.sourceList.innerHTML = '';
+        renderQueries([]);
+        el.queryCount.textContent = '0';
+        el.sourceCount.textContent = '0';
+        el.modeValue.textContent = 'Retry';
+      } finally {
+        setBusy(false);
+      }
+    }
+
+    document.querySelectorAll('[data-suggestion]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        el.queryInput.value = btn.dataset.suggestion || '';
+        el.queryInput.focus();
+      });
+    });
+
+    el.form.addEventListener('submit', async event => {
+      event.preventDefault();
+      await runSearch(el.queryInput.value);
+    });
+
+    el.clearBtn.addEventListener('click', () => {
+      el.queryInput.value = '';
+      el.queryInput.focus();
+    });
+
+    el.luckyBtn.addEventListener('click', () => {
+      const prompt = smartPrompts[Math.floor(Math.random() * smartPrompts.length)];
+      el.queryInput.value = prompt;
+      runSearch(prompt);
+    });
+
+    el.newSearchBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      el.queryInput.focus();
+    });
+
+    el.themeToggle.addEventListener('click', () => {
+      setTheme(state.theme === 'dark' ? 'light' : 'dark');
+    });
+
+    setTheme(state.theme);
+  </script>
+</body>
+</html>
